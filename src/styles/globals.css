@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #101214;
+  --foreground: #f7f7f2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 4px;
+}
+
+.portfolio-visual {
+  aspect-ratio: 0.92;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.12), transparent 38%),
+    #181b1f;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  min-height: 440px;
+  overflow: hidden;
+  position: relative;
+}
+
+.profile-mark {
+  align-items: center;
+  background: #f4efe7;
+  color: #101214;
+  display: flex;
+  font-size: clamp(4rem, 12vw, 8.5rem);
+  font-weight: 800;
+  inset: 34px 34px auto auto;
+  justify-content: center;
+  letter-spacing: 0;
+  min-height: 42%;
+  position: absolute;
+  width: 56%;
+}
+
+.signal-grid {
+  bottom: 34px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(6, 1fr);
+  left: 34px;
+  position: absolute;
+  width: 46%;
+}
+
+.signal-grid span {
+  aspect-ratio: 1;
+  background: #d8f05f;
+  opacity: 0.88;
+}
+
+.signal-grid span:nth-child(3n) {
+  background: #67e8f9;
+}
+
+.signal-grid span:nth-child(4n) {
+  opacity: 0.22;
+}
+
+.insight-panel {
+  background: #101214;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  bottom: 34px;
+  color: white;
+  display: grid;
+  gap: 8px;
+  max-width: 260px;
+  padding: 18px;
+  position: absolute;
+  right: 34px;
+}
+
+.insight-panel span {
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.insight-panel strong {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.contact-link {
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: white;
+  display: inline-flex;
+  font-size: 0.875rem;
+  font-weight: 700;
+  height: 44px;
+  justify-content: center;
+  padding: 0 18px;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.contact-link:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.32);
+}
+
+@media (max-width: 640px) {
+  .portfolio-visual {
+    min-height: 360px;
+  }
+
+  .profile-mark {
+    inset: 22px 22px auto auto;
+    width: 62%;
+  }
+
+  .signal-grid {
+    bottom: 22px;
+    left: 22px;
+    width: 50%;
+  }
+
+  .insight-panel {
+    bottom: 22px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+    right: auto;
+  }
+}
+
+@media (pointer: fine) {
+  body, a, button, [data-glow], [data-magnetic], .cursor-pointer {
+    cursor: none !important;
+  }
+}
