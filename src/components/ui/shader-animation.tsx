@@ -59,7 +59,7 @@ export function ShaderAnimation() {
     const scene = new THREE.Scene();
     const geometry = new THREE.PlaneGeometry(2, 2);
 
-    const uniforms = {
+    const uniforms: ShaderScene["uniforms"] = {
       time: { type: "f", value: 1.0 },
       resolution: { type: "v2", value: new THREE.Vector2() },
     };
